@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Rey de Copa</title>
+    <link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+    <div class="wrapper wrapper-dashboard-encaixe">
+        
+        <h1>Visão geral do mês</h1>
+
+        <div class="container-cards">
+            <div class="mini-card">
+                <p>Total de vendas</p>
+                <h3>{{ total_vendas }}</h3>
+            </div>
+
+            <div class="mini-card">
+                <p>Receita do Mês</p>
+                <h3>{{ receita_mes }}</h3>
+            </div>
+
+            <div class="mini-card">
+                <p>Lucro Líquido</p>
+                <h3>{{ lucro_liquido }}</h3>
+            </div>
+        </div>
+
+        <div class="sessao-botoes sessao-botoes-dashboard">
+            <a href="/nova_venda" class="btn-registrar">+ Registrar Venda</a>
+            <a href="/historico" class="botao">Visualizar Tabela de Venda</a>
+        </div>
+
+        <div class="container-recente">
+            <h3>Últimas 5 Vendas</h3>
+            <table class="tabela-dashboard">
+                <thead>
+                    <tr>
+                        <th>Data</th>
+                        <th>Produto</th>
+                        <th class="col-numero">Qtd</th>
+                        <th class="col-valor">Valor</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for venda in recentes %}
+                    <tr>
+                        <td>{{ venda.data }}</td>
+                        <td>{{ venda.produto }}</td>
+                        <td class="col-numero">{{ venda.qtd }}</td>
+                        <td class="col-valor valor-positivo">{{ venda.valor }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4" style="text-align: center; color: #666; padding: 15px;">Nenhuma venda recente.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</body>
+</html>

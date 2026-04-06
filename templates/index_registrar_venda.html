@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrar Venda - Rey de Copa</title>
+    <link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+    <div class="wrapper wrapper-venda"> 
+        <div class="colunas">
+            <form id="formVenda" action="/nova_venda" method="POST" autocomplete="off">
+                <div class="Coluna-esquerda">
+                    <div class="input-box_registrar"><input type="date" name="data_venda" id="data_venda" required></div>
+                    <div class="input-box_registrar"><input type="text" name="Nome" id="nome" placeholder="Nome do Produto" required></div>
+                    <div class="input-box_registrar"><input type="number" name="quantidade" id="quantidade" value="1" required></div>
+                    <div class="input-box_registrar"><input type="number" step="0.01" name="Valor" id="valor" placeholder="Valor de Venda" required></div>
+                    <div class="input-box_registrar"><input type="number" step="0.01" name="custo" id="custo" placeholder="Custo Unitário" required></div>
+                    <div class="input-box_registrar"><input type="number" step="0.01" name="Estorno" id="estorno" placeholder="Estorno/Tarifa Reversa"></div>
+                    <button type="submit" class="btn-registrar">Registrar Venda</button>
+                    <a href="/dashboard" class="botao btn-secundario">Voltar</a>
+                    {% if sucesso %}<div style="color: #28a745; margin-top: 15px; font-weight: bold;">{{ sucesso }}</div>{% endif %}
+                </div>
+            </form>
+
+            <div class="coluna-direita">
+                <div class="container-cards_registrar">
+                    <div class="mini-card_registrar"><h3>Lucro Bruto</h3><h3 id="card-bruto">R$ {{ lucro_bruto }}</h3></div>
+                    <div class="mini-card_registrar"><h3>Lucro Líquido</h3><h3 id="card-liquido">R$ {{ lucro_liquido }}</h3></div>
+                    <div class="mini-card_registrar"><h3>Margem</h3><h3 id="card-margem">{{ margem }}</h3></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Agora a base é sempre zero porque queremos apenas a venda atual
+        const baseBruto = 0;
+        const baseLiquido = 0;
+
+        const inputQtd = document.getElementById('quantidade');
+        const inputValor = document.getElementById('valor');
+        const inputCusto = document.getElementById('custo');
+        const inputEstorno = document.getElementById('estorno');
+
+        const cardBruto = document.getElementById('card-bruto');
+        const cardLiquido = document.getElementById('card-liquido');
+        const cardMargem = document.getElementById('card-margem');
+
+        window.onload = function() {
+            document.getElementById('formVenda').reset();
+            inputQtd.value = '1';
+            atualizarCards(); // Garante que comece exibindo R$ 0,00
+        };
+
+        function atualizarCards() {
+            const qtd = parseFloat(inputQtd.value) || 0;
+            const valor = parseFloat(inputValor.value) || 0;
+            const custo = parseFloat(inputCusto.value) || 0;
+            const estorno = parseFloat(inputEstorno.value) || 0;
+            
+            let tarifaAtual = 0;
+            if (valor > 0) {
+                tarifaAtual = (6.5 * qtd) + (0.14 * valor);
+            }
+
+            // Cálculo seco da venda que está na tela
+            const vBruto = (valor * qtd) + estorno;
+            const vCusto = custo * qtd;
+            const vLiquido = vBruto - vCusto - tarifaAtual;
+
+            let vMargem = 0;
+            if (vBruto > 0) {
+                vMargem = (vLiquido / vBruto) * 100;
+            }
+
+            const formatar = { minimumFractionDigits: 2, maximumFractionDigits: 2 };
+            
+            // Exibe apenas os valores DAQUELA venda
+            cardBruto.innerText = "R$ " + vBruto.toLocaleString('pt-BR', formatar);
+            cardLiquido.innerText = "R$ " + vLiquido.toLocaleString('pt-BR', formatar);
+            cardMargem.innerText = Math.round(vMargem) + "%";
+        }
+
+        [inputQtd, inputValor, inputCusto, inputEstorno].forEach(el => {
+            el.addEventListener('input', atualizarCards);
+        });
+    </script>
+</body>
+</html>

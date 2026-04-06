@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Histórico de Vendas - Rey de Copa</title>
+    <link rel="stylesheet" href="../static/style.css">
+    <style>
+        /* Estilo para mostrar qual linha está selecionada */
+        .linha-selecionada {
+            background-color: #444 !important;
+            cursor: pointer;
+            outline: 2px solid #28a745;
+        }
+        tr[data-id] {
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+  
+    <div class="wrapper wrapper-tabela">
+        
+        <div class="cabeçalho-tabela">
+            <h1>Histórico de Vendas</h1>
+
+            <form action="/historico" method="GET" class="filtro-planilha">
+                <input type="text" name="busca" placeholder="Buscar produto..." class="input-filtro" value="{{ request.args.get('busca', '') }}">
+
+                <div class="filtro-datas">
+                    <label>De:</label>
+                    <input type="date" name="data_inicio" class="input-filtro" value="{{ request.args.get('data_inicio', '') }}">
+                    
+                    <label>Até:</label>
+                    <input type="date" name="data_fim" class="input-filtro" value="{{ request.args.get('data_fim', '') }}">
+                    
+                    <button type="submit" class="botao btn-secundario" style="padding: 5px 15px;">Filtrar</button>
+                    <a href="/historico" class="botao btn-venda" style="padding: 5px 15px; text-decoration: none;">Limpar</a>
+                </div>
+            </form>
+        </div>
+
+        <div class="container-scroll-tabela">
+            <table class="tabela-excel" id="tabelaVendas">
+                <thead>
+                    <tr>
+                        <th>Data</th>
+                        <th>Produto</th>
+                        <th class="col-numero">Qtd</th>
+                        <th class="col-numero">Custo (R$)</th>
+                        <th class="col-numero">Venda (R$)</th>
+                        <th class="col-numero">Estorno (R$)</th>
+                        <th class="col-numero">Tarifas (R$)</th>
+                        <th class="col-numero">Lucro Bruto (R$)</th>
+                        <th class="col-numero">Lucro Líquido (R$)</th>
+                    </tr>
+                </thead>
+                
+                <tbody>
+                    {% for v in vendas %}
+                    <tr data-id="{{ v.id }}" onclick="selecionarLinha(this)">
+                        <td>{{ v.data }}</td>
+                        <td>{{ v.produto }}</td>
+                        <td class="col-numero">{{ v.quantidade }}</td>
+                        <td class="col-numero">{{ v.custo }}</td>
+                        <td class="col-numero">{{ v.valor_unitario }}</td>
+                        <td class="col-numero">{{ v.estorno }}</td>
+                        <td class="col-numero" style="color: #d9534f;">{{ v.tarifa }}</td>
+                        <td class="col-numero" style="font-weight: bold;">{{ v.bruto_linha }}</td>
+                        <td class="col-numero" style="color: #28a745; font-weight: bold;">{{ v.liquido_linha }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="9" style="text-align: center; padding: 20px;">Nenhuma venda registrada ainda.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+                <tfoot>
+                    <tr>
+                        <td colspan="2" class="texto-total">TOTAL GERAL:</td>
+                        <td class="col-numero destaque-total" style="color: white;">{{ totais.qtd }}</td>
+                        <td class="col-numero destaque-total" style="color: white;">{{ totais.custo }}</td>
+                        <td class="col-numero destaque-total">{{ totais.venda }}</td>
+                        <td class="col-numero destaque-total" style="color: white;">{{ totais.estorno }}</td>
+                        <td class="col-numero destaque-total" style="color: #d9534f;">{{ totais.tarifa }}</td>
+                        <td class="col-numero destaque-total">{{ totais.bruto }}</td>
+                        <td class="col-numero destaque-total" style="color: #28a745;">{{ totais.liquido }}</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+
+        <div class="rodape-acoes">
+            <button class="botao btn-venda" onclick="excluirSelecionada()">Excluir Venda</button>
+            <a href="/dashboard" class="botao btn-secundario">Voltar ao Dashboard</a>
+            <a href="/exportar_excel" class="botao btn-secundario">Exportar para Excel</a>
+        </div>
+
+    </div>
+
+    <script>
+        let idSelecionado = null;
+
+        function selecionarLinha(elemento) {
+            // Remove a seleção de todas as linhas
+            const linhas = document.querySelectorAll('#tabelaVendas tbody tr');
+            linhas.forEach(linha => linha.classList.remove('linha-selecionada'));
+
+            // Seleciona a linha clicada
+            elemento.classList.add('linha-selecionada');
+            idSelecionado = elemento.getAttribute('data-id');
+        }
+
+        function excluirSelecionada() {
+            if (!idSelecionado) {
+                alert("Por favor, clique em uma linha da tabela para selecionar a venda que deseja excluir.");
+                return;
+            }
+
+            if (confirm("Deseja realmente excluir a venda selecionada?")) {
+                window.location.href = "/excluir_venda/" + idSelecionado;
+            }
+        }
+    </script>
+
+</body>
+</html>

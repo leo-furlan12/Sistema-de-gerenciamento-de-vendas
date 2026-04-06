@@ -1,0 +1,576 @@
+
+
+
+
+/* Css do Index_login -- termina na linha: 130 */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: url('./img/p3.jpg') no-repeat;
+    background-size: cover;
+    background-position: center;
+}
+
+.wrapper{
+    width: 420px;
+    background:transparent;
+    border: 2px solid rgba(255, 255,255, .5);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 0 10px rgba(0,0,0, .2);
+    color: #fff;
+    border-radius: 10px;
+    padding: 30px 40px;
+}
+
+.wrapper h1{
+    font-size: 30px;
+    text-align: center;
+
+}
+
+.wrapper .input-box{
+    width: 100%;
+    height: 50px;
+    margin: 30px 0;
+}
+
+.input-box input{
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    border:none;
+    outline:none;
+    border: 2px solid rgba(255,255,255,2);
+    border-radius: 40px;
+    font-size: 16px;
+    color: #fff;
+    padding: 20px 45px 20px 20px;
+}
+
+
+.input-box input::placeholder{
+    color: #fff;
+}
+
+.input-box i{
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    transform: translateY(-50%);
+    font-size: 20px;
+
+}
+
+
+.wrapper .remember-forgot{
+    display: flex;
+    justify-content: space-between;
+    font-size: 14.5px;
+    margin: -15px 0 15px;
+
+}
+
+.remember-forgot label input{
+    accent-color:#fff;
+    margin-right: 3px;
+}
+
+.remember-forgot a {
+    color:#fff;
+    text-decoration: none;
+}
+
+
+.remember-forgot a:hover{
+    text-decoration: underline;
+}
+
+.wrapper .btn {
+    width: 100%;
+    height: 45px;
+    background: #fff;
+    border: none;
+    outline: none;
+    border-radius: 40px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, .1);
+    cursor: pointer;
+    font-size: 16px;
+    color: #333;
+    font-weight: 600;
+
+}
+
+.wrapper .btn:hover{
+    background: transparent;
+    color: #fff;
+    border: 1px solid #fff;
+    transition: 0.3s;
+}
+
+
+.wrapper .register-link {
+    font-size: 14.5px;
+    text-align: center;
+    margin: 20px 0 15px;
+
+}
+
+.register-link p a {
+    color:#fff;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.register-link p a:hover {
+    text-decoration: underline;
+}
+
+
+/*Fim do css index-login*/
+
+
+
+/*container e mini-container*/
+.wrapper .container-cards{
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    width: 100%;
+    margin-bottom: 30px;
+}
+
+.wrapper .mini-card{
+    flex: 1;
+    border: 1px solid rgba(255,255,255, 0.5);
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    color: #fff;
+    margin-top: 15px;
+}
+
+
+
+
+
+/* botão dashboard*/
+
+.btn-registrar{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    width: 97%;
+    height: 45px;
+    border: none;
+    outline: none;
+    border-radius: 40px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, .1);
+    cursor: pointer;
+    font-size: 16px;
+    color: beige;
+    background-color: green;
+    font-weight: 600;
+    margin: 5px;
+}
+
+
+.btn-registrar:hover{
+    background: #fff;
+    color: green;
+    border: 2px solid green;
+    transition: 0.5s;
+}
+
+
+.wrapper .botao {
+    width: 97%;
+    height: 45px;
+    background: #fff;
+    border: none;
+    outline: none;
+    border-radius: 40px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, .1);
+    cursor: pointer;
+    font-size: 16px;
+    color: #333;
+    font-weight: 600;
+    margin: 5px;
+}
+
+
+.wrapper .botao:hover{
+    background: transparent;
+    color: #fff;
+    border: 1px solid #fff;
+    transition: 0.3s;
+
+}
+
+.botao-venda{
+    width: 100%;
+    height: 45px;
+    border: none;
+    outline: none;
+    border-radius: 40px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, .1);
+    cursor: pointer;
+    font-size: 16px;
+    color: beige;
+    background-color: firebrick;
+    font-weight: 600;
+    margin: 5px;
+}
+
+
+.botao-venda:hover{
+    background: #fff;
+    color:firebrick;
+    border: 1px solid firebrick;
+    transition: 0.3s;
+}
+
+
+/*fim botão dashboard*/
+
+
+
+.input-box_registrar input{
+    display: flex;
+    height: 100%;
+    background-color:rgba(255, 254, 252, 0.925);
+    border:none;
+    outline:none;
+    border: 2px solid rgb(255,255,255,.5);
+    border-radius: 50px;
+    font-size: 16px;
+    color: #252525;
+    padding:5px 10px 2px 5px;
+    margin: 10px;
+}
+.input-box_registrar_quantidade input{
+    width: 50%;
+    height: 100%;
+    background-color:rgba(255, 254, 252, 0.925);
+    border:none;
+    outline:none;
+    border: 2px solid rgb(255,255,255,.5);
+    border-radius: 50px;
+    font-size: 16px;
+    color: #252525;
+    padding:5px 10px 2px 5px;
+    margin: 5px;
+}
+
+
+.wrapper-venda{
+    width: 500px;
+}
+
+.colunas{
+    display: flex;
+    justify-content: space-between;
+
+}
+
+
+
+.wrapper .container-cards_registrar{
+    display: flex;
+    justify-content: center;
+    flex-direction: column;    
+    gap: 1px;
+    width: 100%;
+    margin-bottom: 0;
+}
+
+.wrapper .mini-card_registrar{
+    flex: 1;
+    border: 1px solid rgba(255,255,255, 0.5);
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    color: #fff;
+    margin-top: 5px;
+}
+
+
+
+
+
+/*vizualizar tabela*/
+
+.wrapper-tabela{
+    width: 95%;
+    max-width: 1400px;
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.cabeçalho-tabela{
+    margin-bottom: 20px;
+}
+
+.filtro-planilha{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15px;
+    background: transparent;
+    border: 1px solid rgba(255,255,255, 0.3);
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.filtro-datas{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.input-filtro{
+    background: rgba(255,255,255, 0.1);
+    border: 1px solid rgba(255,255,255, 0.3);
+    color:#fff;
+    padding: 8px 15px;
+    border-radius: 20px;
+    outline: none;
+}
+
+.input-filtro::placeholder {color: #ccc}
+
+.container-scroll-tabela{
+    flex-grow: 1;
+    overflow-y: auto;
+    max-height: 50vh;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+
+.tabela-excel{
+    width: 100%;
+    border-collapse: collapse;
+    color: #fff;
+}
+
+.tabela-excel td{
+    padding: 12px 15px;
+    border-bottom:1px solid rgba(255,255,255, 0.1)
+}
+
+.tabela-excel tbody tr:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    transition: 0.2s;
+}
+
+.col-numero{
+    text-align: right !important;
+}
+
+.tabela-excel tfoot {
+    background: rgba(255, 255, 255, 0.1);
+    font-weight: bold;
+}
+
+.texto-total {
+    text-align: right;
+    padding-right: 20px;
+}
+
+.destaque-total {
+    color: #4CAF50; 
+}
+
+.rodape-acoes{
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+}
+
+.btn-venda{
+    background: firebrick !important;
+    color: #fff !important;
+    width: auto !important;
+    padding: 0 25px;
+}
+
+.btn-venda:hover{
+    background: #fff !important;
+    color:firebrick !important; 
+    border: 1px solid firebrick !important;
+    transition: 0.5s;
+}
+
+.btn-secundario{
+    background: #fff !important;
+    color: #252525 !important;
+    border: 2px solid #fff !important;
+    width: auto !important;
+    padding: 0 25px;
+}
+
+.btn-secundario:hover{
+   background:transparent !important;
+   color:#fff !important;
+   border: 2px solid #252525 !important; 
+   transition: 0.5s;
+}
+
+a.botao, a.btn, a.btn-secundario{
+    text-decoration: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+.rodape-acoes .botao{
+    width: auto;
+    padding: 0 30px;
+}
+
+
+
+/* Organização dos botões para não bugarem */
+.sessao-botoes {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 25px 0; /* Espaço entre cards e tabela */
+}
+
+.btn-registrar, .btn-visualizar {
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-weight: bold;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+/* TABELA DENSA */
+.container-recente h3 {
+    font-size: 16px;
+    color: #888;
+    margin-bottom: 10px;
+}
+
+.tabela-dashboard {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px; /* Fonte menor para ficar mais denso */
+}
+
+.tabela-dashboard th {
+    color: #666;
+    text-align: left;
+    padding: 5px 10px; /* Padding bem pequeno */
+    border-bottom: 1px solid #333;
+    text-transform: uppercase;
+    font-size: 11px;
+}
+
+.tabela-dashboard td {
+    padding: 6px 10px; /* Reduzi de 12px para 6px para ficar denso */
+    border-bottom: 1px solid #222;
+    color: #eee;
+}
+
+/* Efeito de hover discreto */
+.tabela-dashboard tr:hover {
+    background-color: rgba(255, 255, 255, 0.03);
+}
+
+/* =========================================================
+   AJUSTE DE ENCAIXE E ALINHAMENTO DO DASHBOARD (MITO)
+   Adicione este bloco no final do seu style.css
+   ========================================================= */
+
+/* 1. Alarga o container principal para dar 'respiro' (não é 'gordo') */
+.wrapper-dashboard-encaixe {
+    width: 90%;             /* Usa 90% da largura da tela */
+    max-width: 800px;       /* Mas limita a 800px para ficar 'fino' e elegante */
+    min-height: auto;       /* Deixa a altura se adaptar ao conteúdo */
+    padding: 30px 40px;     /* Mantém o padding original */
+    transition: width 0.3s; /* Animação suave na transição */
+}
+
+/* 2. Organiza os mini-cards na nova largura horizontal */
+.wrapper-dashboard-encaixe .container-cards {
+    margin-top: 25px;       /* Dá um respiro do título */
+    justify-content: space-around; /* Distribui os 3 cards uniformemente */
+    gap: 15px;              /* Espaço exato entre eles */
+}
+
+.wrapper-dashboard-encaixe .mini-card {
+    min-width: 150px;       /* Garante um tamanho mínimo para não 'esmagar' o texto */
+    margin-top: 0;          /* Remove a margem superior que estava bugando */
+}
+
+/* 3. ALINHAMENTO DOS BOTÕES (FIM DO ATROPELAMENTO) */
+/* Usamos Flexbox para colocar os botões lado a lado com espaço exato */
+.sessao-botoes-dashboard {
+    display: flex;
+    justify-content: center; /* Centraliza o conjunto de botões */
+    gap: 15px;              /* Espaço exato entre eles (FIM DO ATROPELAMENTO) */
+    margin: 25px 0;         /* Respiro entre cards e tabela */
+    width: 100%;            /* Ocupa a largura total do wrapper */
+}
+
+/* Mantém a estética original, apenas remove margens que atrapalhavam */
+.sessao-botoes-dashboard .btn-registrar,
+.sessao-botoes-dashboard .botao {
+    width: auto;            /* O botão não ocupa mais a largura toda */
+    padding: 0 30px;        /* Padding lateral para o botão ficar 'pílula' */
+    margin: 0;              /* Remove as margens antigas que atrapalhavam o Flexbox */
+}
+
+/* 4. Tabela Densa e Profissional */
+.wrapper-dashboard-encaixe .container-recente {
+    margin-top: 10px;       /* Aproxima a tabela da sessão de ações */
+    width: 100%;            /* Garante que o container ocupe toda a largura */
+}
+
+.tabela-dashboard {
+    font-size: 13px;         /* Fonte menor e densa (nível Excel) */
+    width: 100%;            /* Garante que a tabela ocupe toda a largura horizontal */
+    border-collapse: collapse;
+}
+
+/* Reduz o padding das células para o visual denso */
+.tabela-dashboard th {
+    color: rgba(255,255,255,0.7);
+    text-align: left;
+    padding: 8px 10px;      /* Padding vertical pequeno (densidade) */
+    border-bottom: 1px solid #333;
+    font-size: 11px;
+    text-transform: uppercase;
+}
+
+.tabela-dashboard td {
+    padding: 7px 10px;      /* Padding vertical ainda menor nas linhas */
+    border-bottom: 1px solid #222;
+    color: #eee;
+}
+
+/* Classes de alinhamento e cor tática */
+.col-numero { text-align: center !important; }
+.col-valor  { text-align: right !important; }
+.valor-positivo { color: #28a745 !important; font-weight: bold; }
+
+/* Efeito de hover discreto */
+.tabela-dashboard tr:hover {
+    background-color: rgba(255, 255, 255, 0.03);
+}
