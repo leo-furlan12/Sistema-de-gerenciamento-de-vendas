@@ -1,61 +1,39 @@
-from flask import Flask, render_template, request, redirect, url_for, session
-from datetime import datetime 
-
-import mysql.connector
-
-
-import pandas as pd
-from io import BytesIO
-from flask import send_file
-
-import os
-from dotenv import load_dotenv
-
-load_dotenv() # Isso lê o arquivo .env
-
-# Em vez de escrever a senha, você usa o os.getenv
-db_user = os.getenv("DB_USER")
-db_pass = os.getenv("DB_PASS")
-db_name = os.getenv("DB_NAME")
-
-app.config['SQLALCHEMY_DATABASE_URI'] = f'mysql://{db_user}:{db_pass}@localhost/{db_name}'
-app.secret_key = os.getenv("SECRET_KEY")
-
 import os
 import sys
+from flask import Flask, render_template, request, redirect, url_for, session, send_file
+from datetime import datetime 
+import mysql.connector
+import pandas as pd
+from io import BytesIO
+from dotenv import load_dotenv
 
-# --- BLOCO ESSENCIAL PARA O PYINSTALLER NO LINUX ---
+# 1. CARREGAR VARIÁVEIS DE AMBIENTE
+load_dotenv() 
+
+# 2. FUNÇÃO PARA O PYINSTALLER (Caminhos de arquivos)
 def resource_path(relative_path):
     """ Get absolute path to resource, works for dev and for PyInstaller """
     try:
-        # PyInstaller creates a temp folder and stores path in _MEIPASS
         base_path = sys._MEIPASS
     except Exception:
         base_path = os.path.abspath(".")
-
     return os.path.join(base_path, relative_path)
-# ----------------------------------------------------
 
-# Agora, ajuste a criação do app para usar o resource_path
-
-# AJUSTE AQUI: Flask precisa saber onde estão os templates e static
-# Usando o resource_path para que ele encontre dentro do executável
+# 3. CRIAR O APP (Com suporte ao PyInstaller)
 app = Flask(__name__, 
             template_folder=resource_path('templates'),
             static_folder=resource_path('static'))
 
-# ... resto do seu código app.py ...
+# 4. CONFIGURAR O APP (Agora o 'app' já existe, então não dará erro)
+db_user = os.getenv("DB_USER")
+db_pass = os.getenv("DB_PASS")
+db_name = os.getenv("DB_NAME")
+db_host = os.getenv("DB_HOST")
 
-
-# Inicializa o aplicativo
-app = Flask(__name__)
-
-app.secret_key = '2004'
-
-
-
+app.config['SQLALCHEMY_DATABASE_URI'] = f'mysql://{db_user}:{db_pass}@{db_host}/{db_name}'
 app.secret_key = os.getenv("SECRET_KEY")
 
+# 5. FUNÇÃO DE CONEXÃO COM O BANCO
 def conectar_db():
     return mysql.connector.connect(
         host=os.getenv("DB_HOST"),
@@ -63,6 +41,11 @@ def conectar_db():
         password=os.getenv("DB_PASS"),
         database=os.getenv("DB_NAME")
     )
+
+# --- ABAIXO DAQUI VOCÊ COLOCA SUAS ROTAS (@app.route) ---
+
+if __name__ == '__main__':
+    app.run(debug=True)
 
 
 
